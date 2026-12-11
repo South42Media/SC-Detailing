@@ -17,14 +17,14 @@ if(f){
   var ep=f.getAttribute('data-endpoint');
   if(ep){
    fetch(ep,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(function(res){
-    if(!res.ok)throw 0;st.textContent='Thanks, enquiry sent. We will get back to you shortly.';st.className='status on';f.reset()
-   }).catch(function(){st.textContent='That did not send. Please call 0475 511 333 instead.';st.className='status on'});
+    if(!res.ok)throw 0;st.textContent='Thanks, your enquiry has been sent. We will get back to you shortly.';st.className='status on';f.reset();st.scrollIntoView({block:'center'})
+   }).catch(function(){st.textContent='That did not send. Please call 0475 511 333 or email scdetailinghobart@gmail.com.';st.className='status on'});
    return;
   }
-  // No form backend connected: open a pre-filled text message instead
-  var body='Hi SC Detailing, enquiry from the website.\nName: '+d.get('name')+'\nService: '+d.getAll('service').join(', ')+'\nVehicle: '+(d.get('vehicle')||'-')+'\nSuburb: '+(d.get('suburb')||'-')+'\nPreferred day: '+(d.get('when')||'-')+'\nNotes: '+(d.get('notes')||'-')+'\nMy number: '+d.get('phone');
-  st.textContent='Opening a text message to 0475 511 333 with your details filled in. Press send in your messages app to finish.';st.className='status on';
-  location.href='sms:0475511333?&body='+encodeURIComponent(body);
+  // No form service connected yet: open an email to the business with the details filled in
+  var body='New enquiry from the website\n\nName: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nService: '+(d.getAll('service').join(', ')||'-')+'\nVehicle: '+(d.get('vehicle')||'-')+'\nSuburb: '+(d.get('suburb')||'-')+'\nPreferred day: '+(d.get('when')||'-')+'\nNotes: '+(d.get('notes')||'-');
+  st.textContent='Opening your email app with your details filled in. Press send to finish, or call 0475 511 333.';st.className='status on';
+  location.href='mailto:scdetailinghobart@gmail.com?subject='+encodeURIComponent('Website enquiry from '+d.get('name'))+'&body='+encodeURIComponent(body);
  });
 }
 })();
